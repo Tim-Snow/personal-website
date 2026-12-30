@@ -1,0 +1,9 @@
+# Cloudflare Pages — static site, no build step.
+# Deploy:  npx wrangler@latest pages deploy --project-name timsnow
+# (no directory argument: functions/ must be a sibling of pages_build_output_dir)
+# Optional server-side GitHub token (higher API limits, never client-visible):
+#   npx wrangler@latest pages secret put GITHUB_TOKEN --project-name timsnow
+# Or: push to GitHub and let .github/workflows/deploy.yml do it.
+name = "timsnow"
+pages_build_output_dir = "site"
+compatibility_date = "2026-01-01"

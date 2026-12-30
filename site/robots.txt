@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://timsnow.dev/sitemap.xml

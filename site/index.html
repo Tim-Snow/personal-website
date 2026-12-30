@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tim Snow: Software Engineer</title>
+<meta name="description" content="Tim Snow is a senior mobile developer at Simply Cook in England, building software across games, mobile, web and embedded. Selected work, live GitHub activity and contact.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Tim Snow: Software Engineer">
+<meta property="og:description" content="Mobile & web software engineer. Selected work and live GitHub activity.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timsnow.dev/">
+<meta property="og:image" content="https://timsnow.dev/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Tim Snow","url":"https://timsnow.dev","email":"me@timsnow.dev","jobTitle":"Senior Mobile Developer at Simply Cook","address":{"@type":"PostalAddress","addressCountry":"GB"},"sameAs":["https://github.com/Tim-Snow"]}</script>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Tim Snow, home">TS<span>.</span></a>
+  <nav aria-label="Primary">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#activity">Activity</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="top-cta" href="https://github.com/Tim-Snow" target="_blank" rel="noopener">GitHub ↗</a>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <p class="eyebrow">Senior Mobile Developer at Simply Cook · England</p>
+    <h1>Tim<br>Snow<span class="dot">.</span></h1>
+    <p class="lede">Software engineer. I make things that work, look right, and don't fall over. Currently at Simply Cook, previously eight years at Santander, and still happiest building games.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#work">See the work ↓</a>
+      <a class="btn" href="mailto:me@timsnow.dev?subject=Hello%20Tim">me@timsnow.dev</a>
+    </div>
+    <dl class="stats" aria-label="GitHub statistics">
+      <div><dt>Public repos</dt><dd id="stat-repos">…</dd></div>
+      <div><dt>Followers</dt><dd id="stat-followers">…</dd></div>
+      <div><dt>Projects here</dt><dd>10</dd></div>
+      <div><dt>Degree</dt><dd>BSc CS (Games)</dd></div>
+    </dl>
+    <img id="avatar" class="avatar" alt="Tim Snow" width="240" height="240" hidden>
+  </section>
+
+  <hr class="separator">
+
+  <!-- WORK -->
+  <section id="work" class="section">
+    <p class="eyebrow">01 · Selected work</p>
+    <h2>Work.</h2>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about">
+    <p class="eyebrow">02 · About</p>
+    <h2>The short<br>version.</h2>
+    <div class="about-cols">
+      <div>
+        <p>I'm Tim. Senior mobile developer at Simply Cook, mostly React Native. Recent work includes SimplyWrapped, our year in review.</p>
+        <p>Before that, eight years at Santander, from graduate developer to cloud solutions architect, via mobile, data and internal tools. Before that, games.</p>
+        <p>At Santander I worked on native Android, big data (Oozie, Hive QL), Angular and React, and led the SME mobile app on React Native + XState. The best stack known to man, in my opinion.</p>
+        <p>Outside work: side projects, guitar, quadcopters. Arch Linux, obviously.</p>
+      </div>
+      <div>
+        <p><strong>Aweigh</strong> was a safety app for the Norfolk Broads, built with a friend. It still means a lot to me.</p>
+        <p class="muted">BSc (Hons) Computer Science (Games) · Professional Scrum Developer</p>
+      </div>
+    </div>
+    <ul class="skills">
+      <li>Game development</li><li>React Native</li><li>XState</li><li>Android</li><li>Angular</li><li>TypeScript</li><li>React</li><li>Embedded / JNI</li><li>Microservices</li><li>Build systems</li><li>CLI / DevOps</li><li>Kotlin / Java</li><li>Node.js</li><li>Firebase</li><li>REST APIs</li><li>Linux</li><li>Git</li>
+    </ul>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section id="activity" class="section">
+    <p class="eyebrow">03 · Live from GitHub</p>
+    <h2>Recent<br>activity.</h2>
+    <ol id="feed" class="feed"><li class="muted">Loading recent activity…</li></ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact">
+    <p class="eyebrow">04 · Contact</p>
+    <h2>Get in<br>touch.</h2>
+    <form id="contact-form">
+      <label>Your name <input name="name" required autocomplete="name"></label>
+      <label>Your email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Subject <input name="subject" required></label>
+      <label>Message <textarea name="message" rows="5" required></textarea></label>
+      <button class="btn primary" type="submit">Open in email app →</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Tim Snow · <a href="https://timsnow.dev">timsnow.dev</a></p>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <button class="close" id="detail-close" aria-label="Close">✕</button>
+  <img id="detail-img" alt="" hidden>
+  <p class="eyebrow" id="detail-kicker"></p>
+  <h3 id="detail-title"></h3>
+  <p id="detail-meta" class="muted"></p>
+  <div id="detail-body"></div>
+  <div class="detail-actions">
+    <a class="btn primary" id="detail-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+    <button class="btn" id="detail-prev">← Prev</button>
+    <button class="btn" id="detail-next">Next →</button>
+  </div>
+</dialog>
+
+<noscript><p style="padding:2rem;text-align:center">This site needs JavaScript for the project list and live GitHub feed. You can still reach me at <a href="mailto:me@timsnow.dev">me@timsnow.dev</a>.</p></noscript>
+<script src="/data.js"></script>
+<script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+name: Deploy to Cloudflare Pages
+# Required repo secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN  — scoped: Account > Cloudflare Pages > Edit
+#   CLOUDFLARE_ACCOUNT_ID
+# There is deliberately NO GitHub PAT anywhere: the site uses GitHub's
+# unauthenticated public API at runtime. Never add one back.
+on:
+  push:
+    branches: [redesign, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  deployments: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy --project-name timsnow --commit-dirty=true  # no dir arg: functions/ is a sibling of site/ (wrangler.toml)
