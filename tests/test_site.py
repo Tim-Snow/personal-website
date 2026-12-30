@@ -36,7 +36,10 @@ def test_every_local_asset_in_html_exists():
 
 def test_data_js_projects_and_images():
     data = (SITE / "data.js").read_text()
-    assert data.count('repo:') == 10
+    assert data.count('repo:') == 10 and data.count('title:') == 11
+    assert "plain-sailing" not in data and "personal-website" not in data
+    assert "code-intelligence-mcp" in data and "advent-of-code" in data
+    assert "https://aweigh.co.uk/" in data
     for img in re.findall(r'image:"(/[^"]+)"', data):
         assert (SITE / img.lstrip("/")).exists(), img
     assert "Tim-Snow" in data and "timsnow.dev" in (SITE / "index.html").read_text()
@@ -47,6 +50,53 @@ def test_no_secrets_or_token_usage():
     blob = "\n".join(p.read_text(errors="ignore") for p in SITE.rglob("*") if p.is_file() and "functions" not in p.parts and p.suffix in {".js", ".html", ".css", ".txt"})
     assert "ghp_" not in blob and "github_pat_" not in blob
     assert "Authorization" not in blob and "REACT_APP_API_KEY" not in blob
+
+def test_no_past_employer_history_or_activity_feed():
+    blob = "\n".join(p.read_text(errors="ignore") for p in SITE.rglob("*")
+                     if p.is_file() and p.suffix in {".js", ".html"})
+    for banned in ["Santander", "SimplyWrapped", "short version",
+                   "Recent activity", 'id="activity"', 'id="feed"', "loadFeed",
+                   "events/public", "stat-repos", "stat-followers"]:
+        assert banned not in blob, banned
+
+def test_no_blurb_copy_only_name_profession_portfolio_contact():
+    html = (SITE / "index.html").read_text()
+    data = (SITE / "data.js").read_text()
+    blob = html + "\n" + data + "\n" + (SITE / "app.js").read_text()
+    for banned in ['id="about"', 'id="work"', 'id="detail"', 'id="contact"',
+                   "contact-form", "contact-actions",
+                   "blurb:", "about:", 'class="lede"', "about-text", "openDetail",
+                   "detail-body", "Get in", "Selected work"]:
+        assert banned not in blob, banned
+    assert "Software Engineer" in html
+    assert 'href="#portfolio"' in html and 'href="#contact"' not in html
+    assert "<nav" not in html and "<h2>Portfolio" not in html
+    assert data.count('repo:') == 10 and data.count('title:') == 11 and "blurb" not in data and "about" not in data
+
+def test_header_and_hero_layout():
+    html = (SITE / "index.html").read_text()
+    header = html[html.index("<header"):html.index("</header>")]
+    hero = html[html.index('<section class="hero">'):html.index("</section>")]
+    # No avatar in the header/nav: text buttons only.
+    assert "avatar" not in header and "<img" not in header
+    assert "https://github.com/Tim-Snow" in header and "GitHub" in header
+    assert 'href="mailto:me@timsnow.dev"' in header and ">Contact<" in header
+    # Big profile picture to the right of the hero text, vertically centered.
+    assert '<div class="hero-text">' in hero
+    assert hero.index('<div class="hero-text">') < hero.index('<img class="avatar"')
+    assert 'src="https://github.com/Tim-Snow.png"' in hero
+    assert 'width="320" height="320"' in hero
+    css = (SITE / "styles.css").read_text()
+    assert ".hero{display:flex;align-items:center" in css
+    assert ".hero-text{flex:1 1 auto;min-width:0}" in css
+    avatar_rule = css[css.index(".avatar"):css.index(".hero{")]
+    assert "position:absolute" not in avatar_rule and "margin" not in avatar_rule
+    assert "flex:0 0 auto" in avatar_rule
+    assert "@media(max-width:900px){.hero{flex-direction:column" in css
+    assert ".hero-text{text-align:center}" in css
+    assert ".avatar{align-self:center" in css
+    assert "Senior Mobile Developer at Simply Cook" in hero
+    assert "BSc (Hons) Computer Science (Games)" in hero
 
 def test_deploy_config_points_at_timsnow():
     assert "timsnow" in (ROOT / "wrangler.toml").read_text()
