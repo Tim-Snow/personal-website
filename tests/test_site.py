@@ -84,7 +84,7 @@ def test_header_and_hero_layout():
     # Big profile picture to the right of the hero text, vertically centered.
     assert '<div class="hero-text">' in hero
     assert hero.index('<div class="hero-text">') < hero.index('<img class="avatar"')
-    assert 'src="https://github.com/Tim-Snow.png"' in hero
+    assert 'src="https://avatars.githubusercontent.com/u/4265090?v=4"' in hero
     assert 'width="320" height="320"' in hero
     css = (SITE / "styles.css").read_text()
     assert ".hero{display:flex;align-items:center" in css
@@ -97,6 +97,20 @@ def test_header_and_hero_layout():
     assert ".avatar{align-self:center" in css
     assert "Senior Mobile Developer at Simply Cook" in hero
     assert "BSc (Hons) Computer Science (Games)" in hero
+
+def test_csp_allows_hero_image_and_inline_json_ld():
+    import base64, hashlib
+    headers = (SITE / "_headers").read_text()
+    csp = next(line.strip() for line in headers.splitlines() if line.strip().startswith("Content-Security-Policy:"))
+    # Hero image must come from a host allowed by img-src (github.com/Tim-Snow.png
+    # is a 302 to avatars.githubusercontent.com, but CSP checks the initial URL).
+    html = (SITE / "index.html").read_text()
+    hero_src = re.search(r'<img class="avatar" src="([^"]+)"', html).group(1)
+    assert "https://" + hero_src.split("://", 1)[1].split("/", 1)[0] in csp.split("img-src", 1)[1].split(";", 1)[0]
+    # Inline JSON-LD must be covered by a script-src hash of its exact content.
+    script = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1)
+    digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    assert f"'sha256-{digest}'" in csp.split("script-src", 1)[1].split(";", 1)[0]
 
 def test_deploy_config_points_at_timsnow():
     assert "timsnow" in (ROOT / "wrangler.toml").read_text()
